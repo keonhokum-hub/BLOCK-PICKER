@@ -448,6 +448,101 @@ $('skip').onclick=()=>{skip=true};
 $('snd').textContent=muted?'🔇':'🔊';
 $('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('claw-mute',muted?'1':'0')}catch(e){}A();if(main)main.gain.value=muted?0:.8;$('snd').textContent=muted?'🔇':'🔊'};
 setX(50,0);setL(20,0);render();
+
+// ===== 기 모으기 연출 (울트라전설·코스믹·황금블록) =====
+
+/* 울트라전설·코스믹·황금블록: 기 모으기 연출 (index.html 맨 아래 </body> 바로 위에 불러오기) */
+[[8,2,1.6],[9,2.6,2],[10,3.4,2.6]].forEach(([i,a,b])=>{R[i].chg=1;R[i].cs=a;R[i].cl=b}); // cs: 한 개 뽑기, cl: 10연속(초)
+const skOf=(i,one)=>{const r=R[i];return r.chg?(one?r.cs:r.cl):(one?.95:.45)};
+
+(()=>{const st=document.createElement('style');st.textContent=`
+.reveal.ch{animation:rum var(--sk) var(--dl) ease-in,cb var(--sk) var(--dl) ease-in}
+@keyframes cb{0%{filter:brightness(1)}100%{filter:brightness(1.7) saturate(1.3) drop-shadow(0 0 calc(var(--d) * .25) var(--c))}}
+.cglow{position:absolute;left:50%;top:50%;width:calc(var(--d) * 2.4);height:calc(var(--d) * 2.4);margin:calc(var(--d) * -1.2) 0 0 calc(var(--d) * -1.2);border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 62%);opacity:0;z-index:1;pointer-events:none;animation:cgl var(--sk) var(--dl) ease-in backwards}
+@keyframes cgl{0%{opacity:0;transform:scale(.2)}85%{opacity:.8;transform:scale(1)}100%{opacity:1;transform:scale(1.1)}}
+.cr{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border:2px solid var(--c);border-radius:50%;box-shadow:0 0 8px var(--c);opacity:0;z-index:4;pointer-events:none;animation:crk .8s var(--dl) ease-in var(--n) backwards}
+@keyframes crk{0%{opacity:0;transform:scale(2.6)}30%{opacity:.9}100%{opacity:0;transform:scale(.7)}}
+.ci{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px var(--c);opacity:0;z-index:4;pointer-events:none;animation:ci .5s calc(var(--dl) + var(--o)) ease-in var(--n) backwards}
+@keyframes ci{0%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d) * 1.35)) scale(.6)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--d) * .12)) scale(1.3)}}
+.reveal.gr::before{opacity:0;animation:spin 7s linear infinite,rin .4s calc(var(--dl) + var(--sk)) both}
+@keyframes rin{from{opacity:0}to{opacity:1}}
+`;document.head.appendChild(st)})();
+
+// 캡슐 + 기 모으기 요소
+rev=function(i,d,dl,sk,k){
+  const r=R[i];
+  if(r.chg&&sk===.45)sk=r.cl; // 10연속 목록용
+  let n=r.cosmic?30:r.gold?34:r.g?22:14;if(d<60)n=Math.ceil(n/2);
+  let sp='';for(let j=0;j<n;j++)sp+=`<b class="sp" style="--a:${Math.round(j*360/n+(j%2?7:0))}deg"></b>`;
+  const ch=!!r.chg&&sk>.1;let cp='';
+  if(ch){
+    const np=d<60?7:14,per=.5;
+    for(let j=0;j<np;j++){const o=(j%5)*per/5,c=Math.max(1,Math.floor((sk-o)/per));cp+=`<b class="ci" style="--a:${Math.round(j*360/np+(j%2?9:0))}deg;--o:${o.toFixed(2)}s;--n:${c}"></b>`}
+    cp+=`<i class="cglow"></i><i class="cr" style="--n:${Math.max(1,Math.floor(sk/.8))}"></i>`;
+  }
+  return `<div class="reveal${r.g?' g':''}${r.gold?' gr':''}${ch?' ch':''}" style="--d:${d}px;--dl:${dl}s;--sk:${sk}s;--c:${r.c};--k:${k[0]};--k2:${k[1]};--rot:0deg">${cp}${r.super?'':'<i class="aura"></i>'}<div class="rb"><div class="blk r${i}"></div></div><i class="hf t cap"></i><i class="hf b cap"></i><i class="seam"></i><i class="fl"></i><i class="ring"></i>${sp}</div>`;
+};
+
+// 소리: 기 모으는 동안 올라가는 소리
+function chgSound(dl,sk,gold){
+  if(!ac||!out||sk<=.1)return;const t=Math.max(0,dl);
+  tone(70,sk,'sawtooth',.12,t,240);tone(200,sk,'sine',.1,t,2400);tone(400,sk,'triangle',.05,t,3600);
+  if(gold){noise(sk,.12,t,300,6000,'bandpass');const tk=Math.round(sk*14);for(let j=0;j<tk;j++)tone(700+j*40,.03,'square',.04,t+j*sk/tk)}
+}
+const _sg=sfxGold,_so=sfxOpen,_cm=closeM;
+sfxGold=function(dl,sk){dl=dl||0;sk=sk||0;_sg(dl+sk);chgSound(dl,sk,true)};
+sfxOpen=function(r,dl,sk){_so(r,dl,sk);if(R[r]&&R[r].chg)chgSound(dl,sk,false)};
+
+// 한 개 뽑기 결과창
+showOne=function(i,f){
+  const r=R[i],SK=skOf(i,true),h3=`${r.n}${r.n.endsWith('블록')?'':' 블록'}`;
+  const msg=f?'300뽑 확정! 300번째 뽑기라 코스믹이 무조건 나와요.':r.gold?'0.01%! 코스믹보다 더 희귀한 황금빛 대박이에요!':r.cosmic?'0.1% 코스믹이에요. 우주급 행운!':r.super?'5% 슈퍼에픽! 주황에서 노랑으로 물든 반짝이 블록이에요.':r.g?'빛나는 등급이에요!':'캡슐 안에 들어 있던 블록이에요.';
+  $('pop').innerHTML=`${rev(i,96,0,SK,lastK)}<h3 class="fi" style="--fd:${SK+.55}s">${h3}</h3>${f?`<div class="fi" style="--fd:${SK+.6}s;margin:-2px 0 10px"><em class="fix">확정</em></div>`:''}<span class="tag fi" style="background:${r.c};${r.dk?'color:#2a1f33;text-shadow:none;':''}--fd:${SK+.7}s">${r.n} · ${pct(r.w)}</span><p class="fi" style="--fd:${SK+.85}s">${msg} (${S.cnt[i]}번째)</p><button id="ok">확인</button>`;
+  openM(r,SK);revBus();if(r.gold)sfxGold(0,SK);else sfxOpen(i,0,SK);
+};
+
+// 10연속 뽑기
+chain=async function(){
+  A();lock(true);measure();skip=false;
+  const res=[],ks=[],fs=[];$('hud').hidden=false;
+  for(let k=0;k<10;k++){
+    $('prog').textContent=`${k+1}/10`;
+    const s=pick();mv(450,260,260,.08);setX(s.x,skip?0:450);await sleep(480);
+    let r=await grab(s.x,.5);
+    if(r>=0){let f=false;if(isPity(S.tries+res.length+1)){r=COSMIC;f=true}res.push(r);ks.push(lastK);fs.push(f)}
+  }
+  skip=false;$('hud').hidden=true;setX(50,500);
+  res.forEach(commit);save();render();
+  const best=Math.max(...res),forced=fs.indexOf(true)>=0;
+  const ot=res.map((i,k)=>k*.5+skOf(i,false)),bt=ot[res.indexOf(best)],fd=(Math.max(...ot)+.5).toFixed(1);
+  const hasGold=res.some(i=>R[i].gold),hasCosmic=res.some(i=>R[i].cosmic);
+  const title=forced?'코스믹 확정!':hasGold?'황금블록 등장!':hasCosmic?'코스믹 등장!':'10연속 뽑기 결과';
+  TEN={res,ks,fs};
+  $('pop').innerHTML=`<h3>${title}</h3><div class="list" id="lst">${listHTML(false)}</div><p class="fi" style="--fd:${fd}s">최고 등급: ${R[best].n}${forced?'<em class="fx inl">확정</em>':''}</p><div class="two"><button id="all">한꺼번에 열기</button><button id="ok">확인</button></div>`;
+  openM(R[best],bt);revBus();res.forEach((i,k)=>R[i].gold?sfxGold(k*.5,skOf(i,false)):sfxOpen(i,k*.5,skOf(i,false)));
+  armLabels();
+  $('all').onclick=()=>{revBus();$('lst').innerHTML=listHTML(true);$('pop').querySelector('.fi').style.setProperty('--fd','.5s');sfxOpen(best,0,.05)};
+  lock(false);
+};
+armLabels=function(){
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [...$('lst').children].forEach((el,k)=>setTimeout(()=>{if(el.isConnected)el.classList.add('op')},rm?0:Math.round((k*.5+skOf(TEN.res[k],false))*1000)+140));
+};
+
+// 결과창: 황금 배경·번쩍임은 열리는 순간에 맞춰 시작
+let GT=0;
+openM=function(r,bt){
+  const m=$('modal'),pop=$('pop');
+  clearTimeout(GT);pop.style.boxShadow='none';
+  m.classList.remove('gold','goldflash','flash');
+  if(r.gold)GT=setTimeout(()=>{if(!m.classList.contains('show'))return;m.classList.add('gold');void m.offsetWidth;m.classList.add('goldflash');pop.style.boxShadow='0 0 55px 10px #ffd23f,0 0 130px 45px rgba(255,170,0,.75)'},bt*1000);
+  else if(r.g)GT=setTimeout(()=>{if(m.classList.contains('show'))pop.style.boxShadow=`0 0 50px ${r.c}`},bt*1000);
+  void m.offsetWidth;
+  if(r.g){m.style.setProperty('--mc',r.c);m.style.setProperty('--mb',bt+'s');m.classList.add('flash')}
+  m.classList.add('show');$('ok').onclick=closeM;$('ok').focus();
+};
+closeM=function(){clearTimeout(GT);_cm()};
+
 </script>
 </body>
 </html>
