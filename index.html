@@ -93,7 +93,7 @@ h2{font-size:19px;margin:20px 0 10px}
 .cell.off .blk{filter:grayscale(.7) brightness(.45);animation:none}
 .fix{display:inline-block;font-style:normal;font-size:14px;letter-spacing:.06em;padding:3px 14px 4px;border-radius:99px;color:#120a2e;background:linear-gradient(135deg,#ffe066,#ffd23f 45%,#ffe98a);box-shadow:0 0 12px rgba(255,210,63,.85),0 0 26px rgba(124,92,255,.55);animation:fixp 1.5s ease-in-out infinite alternate}
 @keyframes fixp{from{box-shadow:0 0 10px rgba(255,210,63,.7),0 0 20px rgba(124,92,255,.4)}to{box-shadow:0 0 18px rgba(255,210,63,1),0 0 34px rgba(124,92,255,.8)}}
-.list .it{display:flex;flex-direction:column;align-items:center;gap:2px}
+.list .it{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .fx{font-style:normal;font-size:10px;line-height:1;padding:2px 7px;border-radius:99px;color:#120a2e;background:linear-gradient(135deg,#ffe066,#ffd23f);box-shadow:0 0 8px rgba(255,210,63,.85);white-space:nowrap}
 .fx.inl{vertical-align:2px;margin-left:4px;font-size:11px;padding:3px 8px}
 .blk.q{background:#0b0620;color:#8b7cff;display:grid;place-items:center;font-size:18px}
@@ -145,8 +145,10 @@ h2{font-size:19px;margin:20px 0 10px}
 .tag{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .pop p{color:var(--mute);margin:12px 0 16px;font-size:15px}
 .list{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center;margin:14px 0}
-.list .gn{font-style:normal;font-size:9.5px;line-height:1.15;color:var(--ink);opacity:.9;white-space:nowrap;letter-spacing:-.02em}
-.list .fx{font-size:8.5px;line-height:1.1;padding:1px 5px;color:#3a2a00}
+.list .gn{font-style:normal;font-size:9.5px;line-height:1.15;color:var(--ink);opacity:0;white-space:nowrap;letter-spacing:-.02em;transform:translateY(3px);transition:opacity .26s ease,transform .26s ease}
+.list .fx{font-size:8.5px;line-height:1.1;padding:1px 5px;color:#3a2a00;opacity:0;transform:scale(.8);transition:opacity .26s ease,transform .26s cubic-bezier(.2,1.7,.4,1)}
+.list .it.op .gn{opacity:.9;transform:none}
+.list .it.op .fx{opacity:1;transform:none}
 .reveal.gr::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--d) * 3.2);height:calc(var(--d) * 3.2);margin:calc(var(--d) * -1.6) 0 0 calc(var(--d) * -1.6);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,214,64,.6) 0 4deg,transparent 4deg 22deg);animation:spin 7s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(1turn)}}
 #modal.gold{background:radial-gradient(ellipse at 50% 45%,rgba(255,232,130,.96) 0,rgba(255,192,22,.95) 28%,rgba(184,124,0,.95) 62%,rgba(54,34,0,.96) 100%)}
@@ -331,7 +333,14 @@ function rev(i,d,dl,sk,k){
   let sp='';for(let k=0;k<n;k++)sp+=`<b class="sp" style="--a:${Math.round(k*360/n+(k%2?7:0))}deg"></b>`;
   return `<div class="reveal${r.g?' g':''}${r.gold?' gr':''}" style="--d:${d}px;--dl:${dl}s;--sk:${sk}s;--c:${r.c};--k:${k[0]};--k2:${k[1]};--rot:0deg"><i class="aura"></i><div class="rb"><div class="blk r${i}"></div></div><i class="hf t cap"></i><i class="hf b cap"></i><i class="seam"></i><i class="fl"></i><i class="ring"></i>${sp}</div>`;
 }
-const listHTML=(res,ks,fs,fast)=>res.map((i,k)=>`<div class="it">${rev(i,48,fast?0:k*.5,fast?.01:.45,ks[k])}<em class="gn">${R[i].n}</em>${fs[k]?`<em class="fx">확정</em>`:''}</div>`).join('');
+let TEN={res:[],ks:[],fs:[]};
+const itemHTML=(k,fast)=>{const i=TEN.res[k];
+  return `<div class="it${fast?' op':''}" data-k="${k}">${rev(i,48,fast?0:k*.5,fast?.01:.45,TEN.ks[k])}<em class="gn">${R[i].n}</em>${TEN.fs[k]?`<em class="fx">확정</em>`:''}</div>`};
+const listHTML=(fast)=>TEN.res.map((_,k)=>itemHTML(k,fast)).join('');
+function armLabels(){
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [...$('lst').children].forEach((el,k)=>setTimeout(()=>{if(el.isConnected)el.classList.add('op')},rm?0:Math.round((k*.5+.45)*1000)+140));
+}
 async function chain(){
   A();lock(true);measure();skip=false;
   const res=[],ks=[],fs=[];$('hud').hidden=false;
@@ -346,10 +355,12 @@ async function chain(){
   const best=Math.max(...res),fd=(res.length*.5+.95).toFixed(1),forced=fs.indexOf(true)>=0;
   const hasGold=res.some(i=>R[i].gold),hasCosmic=res.some(i=>R[i].cosmic);
   const title=forced?'코스믹 확정!':hasGold?'황금블록 등장!':hasCosmic?'코스믹 등장!':'10연속 뽑기 결과';
-  $('pop').innerHTML=`<h3>${title}</h3><div class="list" id="lst">${listHTML(res,ks,fs,false)}</div><p class="fi" style="--fd:${fd}s">최고 등급: ${R[best].n}${forced?'<em class="fx inl">확정</em>':''}</p><div class="two"><button id="all">한꺼번에 열기</button><button id="ok">확인</button></div>`;
+  TEN={res,ks,fs};
+  $('pop').innerHTML=`<h3>${title}</h3><div class="list" id="lst">${listHTML(false)}</div><p class="fi" style="--fd:${fd}s">최고 등급: ${R[best].n}${forced?'<em class="fx inl">확정</em>':''}</p><div class="two"><button id="all">한꺼번에 열기</button><button id="ok">확인</button></div>`;
   const bt=res.indexOf(best)*.5+.45;
   openM(R[best],bt);revBus();res.forEach((i,k)=>R[i].gold?sfxGold(k*.5):sfxOpen(i,k*.5,.45));
-  $('all').onclick=()=>{revBus();$('lst').innerHTML=listHTML(res,ks,fs,true);$('pop').querySelector('.fi').style.setProperty('--fd','.5s');sfxOpen(best,0,.05)};
+  armLabels();
+  $('all').onclick=()=>{revBus();$('lst').innerHTML=listHTML(true);$('pop').querySelector('.fi').style.setProperty('--fd','.5s');sfxOpen(best,0,.05)};
   lock(false);
 }
 function showOne(i,f){
@@ -373,6 +384,12 @@ function openM(r,bt){
 }
 function closeM(){stopRev();$('modal').classList.remove('show')}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+$('pop').addEventListener('click',e=>{
+  const it=e.target.closest('.it');if(!it||it.classList.contains('op'))return;
+  const k=+it.dataset.k,i=TEN.res[k];if(isNaN(k)||i==null)return;
+  it.outerHTML=itemHTML(k,true);
+  if(R[i].gold)sfxGold(0);else sfxOpen(i,0,.05);
+});
 
 function render(){
   $('tries').textContent=S.tries;
