@@ -56,10 +56,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .r1{background:linear-gradient(135deg,#6af0a4,#1fa85a)}
 .r2{background:linear-gradient(135deg,#6ea8ff,#2155d6)}
 .r3{background:linear-gradient(135deg,#c58bff,#7a2fd0)}
-.r4{background:linear-gradient(135deg,#ff7b7b,#c41f1f)}
-.r5{background:linear-gradient(135deg,#fff176,#f0b400);--g:#ffe14d;animation:glow 1.4s ease-in-out infinite alternate}
-.r6{background:linear-gradient(135deg,#ffd0f0,#ff5fc0);--g:#ff7ac8;animation:glow 1.4s ease-in-out infinite alternate}
-.r7{background:radial-gradient(circle at 22% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 48% 84%,#aef 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,#fbf 0 1.5px,transparent 2.5px),radial-gradient(ellipse at 28% 72%,#7c3aedcc,transparent 62%),radial-gradient(ellipse at 78% 30%,#06b6d4aa,transparent 58%),#0b0620;animation:cosmo 2.4s ease-in-out infinite alternate}
+.r4{background:linear-gradient(135deg,#ffe14d 0%,#ffb02e 55%,#ff8a1f 100%)}
+.r5{background:linear-gradient(135deg,#ff7b7b,#c41f1f)}
+.r6{position:relative;background:linear-gradient(135deg,#ff8a3d,#cf1f10);--g:#ff5a1f;animation:glow 1.3s ease-in-out infinite alternate}
+.r6::after{content:"";position:absolute;inset:5%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' fill-opacity='.96' d='M5.6 20.2c0-1.1.6-2.1 1.6-2.7 1.6-1 3.3-1.6 5.1-1.8l1.8-5.4 2 5.3c1 .2 1.9.5 2.8 1l4.7-2.2-2 4.4c.8 1.2 1.2 2.7 1.2 4.2 0 3.1-2.5 5.6-5.6 5.6h-4.6c-3.4 0-6.1-3-6.1-6.4z'/%3E%3Ccircle cx='18.2' cy='19.2' r='1.5' fill='%238f1008'/%3E%3Cpath fill='%238f1008' d='M12.6 27.2l1.6-2.6 1.5 2.6 1.5-2.6 1.5 2.2'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(90,0,0,.45))}
+.r7{background:linear-gradient(135deg,#fff176,#f0b400);--g:#ffe14d;animation:glow 1.4s ease-in-out infinite alternate}
+.r8{background:linear-gradient(135deg,#ffd0f0,#ff5fc0);--g:#ff7ac8;animation:glow 1.4s ease-in-out infinite alternate}
+.r9{background:radial-gradient(circle at 22% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 48% 84%,#aef 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,#fbf 0 1.5px,transparent 2.5px),radial-gradient(ellipse at 28% 72%,#7c3aedcc,transparent 62%),radial-gradient(ellipse at 78% 30%,#06b6d4aa,transparent 58%),#0b0620;animation:cosmo 2.4s ease-in-out infinite alternate}
+.r10{position:relative;overflow:hidden;background:radial-gradient(circle at 30% 22%,#fffdf0 0 12%,transparent 44%),linear-gradient(135deg,#fff3a8,#ffd23f 45%,#d99b00);--g:#ffd23f;animation:goldp 1.2s ease-in-out infinite alternate}
+.r10::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.9) 48%,transparent 62%);animation:shine 2.4s linear infinite}
+@keyframes goldp{from{filter:drop-shadow(0 0 4px #ffd23f) drop-shadow(0 0 10px #ffb300)}to{filter:drop-shadow(0 0 11px #ffe066) drop-shadow(0 0 24px #ffb300)}}
+@keyframes shine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
 @keyframes glow{from{filter:drop-shadow(0 0 3px var(--g))}to{filter:drop-shadow(0 0 11px var(--g)) drop-shadow(0 0 20px var(--g))}}
 @keyframes cosmo{from{filter:drop-shadow(0 0 5px #8b5cf6) hue-rotate(0)}to{filter:drop-shadow(0 0 16px #22d3ee) hue-rotate(50deg)}}
 .panel{margin-top:10px;background:linear-gradient(#171033,#0f0a26);border-radius:14px;padding:12px;border:2px solid #3b2a82;display:flex;align-items:center;gap:10px}
@@ -137,7 +144,18 @@ h2{font-size:19px;margin:20px 0 10px}
 .pop h3{margin:0 0 6px;font-size:24px;font-weight:400}
 .tag{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .pop p{color:var(--mute);margin:12px 0 16px;font-size:15px}
-.list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center;margin:14px 0}
+.list{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center;margin:14px 0}
+.list .gn{font-style:normal;font-size:9.5px;line-height:1.15;color:var(--ink);opacity:.9;white-space:nowrap;letter-spacing:-.02em}
+.reveal.gr::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--d) * 3.2);height:calc(var(--d) * 3.2);margin:calc(var(--d) * -1.6) 0 0 calc(var(--d) * -1.6);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,214,64,.6) 0 4deg,transparent 4deg 22deg);animation:spin 7s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+#modal.gold{background:radial-gradient(ellipse at 50% 45%,rgba(255,232,130,.96) 0,rgba(255,192,22,.95) 28%,rgba(184,124,0,.95) 62%,rgba(54,34,0,.96) 100%)}
+#modal.gold .pop{border:3px solid #ffd23f;background:linear-gradient(#fffdf0,#fff4c8)}
+#modal.gold .pop h3{color:#3a2a00;text-shadow:0 0 16px rgba(255,200,0,.95)}
+#modal.gold .pop p{color:#7a5a00}
+#modal.gold .pop .tan{color:#6b4f00}
+#modal.gold::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#fffbe0 0,#ffe066 16%,#ffc400 32%,transparent 60%);mix-blend-mode:screen;pointer-events:none;opacity:0}
+#modal.gold.goldflash::before{animation:gf 2.8s ease-out}
+@keyframes gf{0%{opacity:0;transform:scale(.55)}10%{opacity:1}45%{opacity:.5}100%{opacity:0;transform:scale(1.7)}}
 .list .reveal{margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.hf{display:none}}
 </style>
@@ -160,30 +178,35 @@ h2{font-size:19px;margin:20px 0 10px}
     <div class="panel" id="pm" hidden><button class="cy" id="bl" aria-label="왼쪽">◀</button><button class="cy" id="br" aria-label="오른쪽">▶</button><button class="red" id="bd">내리기</button><div class="deco"></div></div>
   </div>
 
-  <div class="stat"><span>뽑은 횟수 <b id="tries">0</b>회</span><span>도감 <b id="have">0</b>/8</span><span id="pity">다음 확정까지 <b>300</b>뽑</span></div>
+  <div class="stat"><span>뽑은 횟수 <b id="tries">0</b>회</span><span>도감 <b id="have">0</b>/<span id="tot">11</span></span><span id="pity">다음 확정까지 <b>300</b>뽑</span></div>
   <h2>도감</h2><div class="grid" id="grid"></div>
   <h2>확률표</h2><div class="table" id="table"></div>
-  <p class="foot">블록은 캡슐 안에 들어 있어서 뭐가 나올지 몰라요. 캡슐이 출구에 들어가면 열리면서 안에 뭐가 있었는지 보여줘요. 직접 뽑기는 ◀ ▶ 버튼을 꾹 눌러 집게를 캡슐 위에 맞추고 내리기를 눌러요(키보드는 방향키와 스페이스바). 캡슐 속 블록은 위 확률로 정해지고, 뽑은 자리에는 새 캡슐이 채워져요. <b>300번째 뽑기마다 코스믹이 확정으로 나와요.</b></p>
+  <p class="foot">블록은 캡슐 안에 들어 있어서 뭐가 나올지 몰라요. 캡슐이 출구에 들어가면 열리면서 안에 뭐가 있었는지 보여줘요. 직접 뽑기는 ◀ ▶ 버튼을 꾹 눌러 집게를 캡슐 위에 맞추고 내리기를 눌러요(키보드는 방향키와 스페이스바). 캡슐 속 블록은 위 확률로 정해지고, 뽑은 자리에는 새 캡슐이 채워져요. <b>300번째 뽑기마다 코스믹이 확정으로 나오고, 황금블록은 0.01%의 최고 등급이에요.</b></p>
 </main>
 <div class="modal" id="modal"><div class="pop" id="pop"></div></div>
 
 <script>
 const R=[
- {n:'일반',w:380,c:'#9aa0a6'},{n:'희귀',w:250,c:'#2fb868'},{n:'초희귀',w:160,c:'#3b82f6'},{n:'에픽',w:100,c:'#a855f7'},
- {n:'신화',w:60,c:'#ef4444'},{n:'전설',w:35,c:'#e0a800',g:1},{n:'울트라전설',w:14,c:'#ff5fc0',g:1},{n:'코스믹',w:1,c:'#6d4cf0',g:1}
+ {n:'일반',w:3450,c:'#9aa0a6'},{n:'희귀',w:2250,c:'#2fb868'},{n:'초희귀',w:1500,c:'#3b82f6'},{n:'에픽',w:950,c:'#a855f7'},
+ {n:'슈퍼에픽',w:600,c:'#ff9d2e'},{n:'신화',w:500,c:'#ef4444'},{n:'드래곤',w:349,c:'#ff5a1f',g:1,dragon:1},
+ {n:'전설',w:250,c:'#e0a800',g:1},{n:'울트라전설',w:140,c:'#ff5fc0',g:1},{n:'코스믹',w:10,c:'#6d4cf0',g:1,cosmic:1},
+ {n:'황금블록',w:1,c:'#ffd23f',g:1,gold:1}
 ];
-const KEY='claw-v2',FL=54;
-let S={tries:0,cnt:Array(8).fill(0)};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.cnt)&&o.cnt.length===8)S=o}catch(e){}
+const KEY='claw-v3',OLDKEY='claw-v2',FL=54;
+let S={tries:0,cnt:R.map(()=>0)};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.cnt)&&o.cnt.length===R.length)S=o}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const MIG=[0,1,2,3,5,7,8,9];
+if(!S.tries&&S.cnt.every(n=>!n)){try{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o&&Array.isArray(o.cnt)&&o.cnt.length===MIG.length){S.tries=o.tries||0;MIG.forEach((ni,oi)=>{S.cnt[ni]=o.cnt[oi]||0});save()}}catch(e){}}
+const COSMIC=R.findIndex(r=>r.cosmic),GOLD=R.findIndex(r=>r.gold);
 const PITY=300;
 const isPity=n=>n>0&&n%PITY===0;
 const pityLeft=()=>PITY-(S.tries%PITY);
 const pityFor=()=>{const left=pityLeft();return left===PITY?'<b>300</b>뽑':`<b>${left}</b>뽑`};
 let skip=false;
 const $=id=>document.getElementById(id),sleep=ms=>ms<=0?Promise.resolve():new Promise(r=>{const t=Date.now(),v=setInterval(()=>{if(skip||Date.now()-t>=ms){clearInterval(v);r()}},25)});
-const pct=w=>(w/10)+'%';
-function roll(){let r=Math.floor(Math.random()*1000),s=0;for(let i=0;i<8;i++){s+=R[i].w;if(r<s)return i}return 0}
+const pct=w=>{const v=w/100;return (Number.isInteger(v)?String(v):v.toFixed(2).replace(/0+$/,'').replace(/\.$/,''))+'%'};
+function roll(){let r=Math.floor(Math.random()*10000),s=0;for(let i=0;i<R.length;i++){s+=R[i].w;if(r<s)return i}return 0}
 
 let ac=null,main=null,muted=false,rbus=null,out=null,nb=null;
 try{muted=localStorage.getItem('claw-mute')==='1'}catch(e){}
@@ -199,6 +222,14 @@ function sfxClaw(k){
   else{tone(300,.3,'sawtooth',.08,0,120)}
 }
 const NT=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760];
+function sfxGold(dl){
+  if(!ac||!out)return;
+  const b=Math.max(0,dl)+.06,notes=[523.25,659.25,783.99,1046.5,1318.51,1567.98,2093];
+  tone(62,.7,'sine',.42,b,38);
+  notes.forEach((f,k)=>{tone(f,1.15,'triangle',.15,b+k*.1);tone(f*2,.8,'sine',.06,b+k*.1);tone(f*1.5,.6,'sine',.035,b+k*.1)});
+  tone(1046.5,2.4,'sine',.05,b+1.05);tone(1567.98,2.4,'sine',.032,b+1.05);
+  for(let k=0;k<14;k++)noise(.3,.045,b+.2+k*.08,7000,11000,'highpass');
+}
 function sfxOpen(r,dl,sk){
   if(!ac||!out)return;
   const b=dl+sk,n=Math.min(3+r,10);
@@ -291,15 +322,15 @@ async function single(x,auto){
   let r,f=false;
   if(auto){measure();const s=pick();mv(800,260,260,.08);setX(s.x,800);await sleep(850);r=await grab(s.x)}
   else r=await grab(x);
-  if(r>=0){if(isPity(S.tries+1)){r=7;f=true}commit(r);save();render();setX(50,700);showOne(r,f)}else{sfxClaw('miss');toast('아무것도 못 잡았어요')}
+  if(r>=0){if(isPity(S.tries+1)){r=COSMIC;f=true}commit(r);save();render();setX(50,700);showOne(r,f)}else{sfxClaw('miss');toast('아무것도 못 잡았어요')}
   lock(false);
 }
 function rev(i,d,dl,sk,k){
-  const r=R[i];let n=i===7?30:r.g?22:14;if(d<60)n=Math.ceil(n/2);
+  const r=R[i];let n=r.cosmic?30:r.gold?34:r.g?22:14;if(d<60)n=Math.ceil(n/2);
   let sp='';for(let k=0;k<n;k++)sp+=`<b class="sp" style="--a:${Math.round(k*360/n+(k%2?7:0))}deg"></b>`;
-  return `<div class="reveal${r.g?' g':''}" style="--d:${d}px;--dl:${dl}s;--sk:${sk}s;--c:${r.c};--k:${k[0]};--k2:${k[1]};--rot:0deg"><i class="aura"></i><div class="rb"><div class="blk r${i}"></div></div><i class="hf t cap"></i><i class="hf b cap"></i><i class="seam"></i><i class="fl"></i><i class="ring"></i>${sp}</div>`;
+  return `<div class="reveal${r.g?' g':''}${r.gold?' gr':''}" style="--d:${d}px;--dl:${dl}s;--sk:${sk}s;--c:${r.c};--k:${k[0]};--k2:${k[1]};--rot:0deg"><i class="aura"></i><div class="rb"><div class="blk r${i}"></div></div><i class="hf t cap"></i><i class="hf b cap"></i><i class="seam"></i><i class="fl"></i><i class="ring"></i>${sp}</div>`;
 }
-const listHTML=(res,ks,fs,fast)=>res.map((i,k)=>`<div class="it">${rev(i,48,fast?0:k*.5,fast?.01:.45,ks[k])}${fs[k]?`<em class="fx">확정</em>`:''}</div>`).join('');
+const listHTML=(res,ks,fs,fast)=>res.map((i,k)=>`<div class="it">${rev(i,48,fast?0:k*.5,fast?.01:.45,ks[k])}<em class="gn">${R[i].n}</em>${fs[k]?`<em class="fx">확정</em>`:''}</div>`).join('');
 async function chain(){
   A();lock(true);measure();skip=false;
   const res=[],ks=[],fs=[];$('hud').hidden=false;
@@ -307,27 +338,34 @@ async function chain(){
     $('prog').textContent=`${k+1}/10`;
     const s=pick();mv(450,260,260,.08);setX(s.x,skip?0:450);await sleep(480);
     let r=await grab(s.x,.5);
-    if(r>=0){let f=false;if(isPity(S.tries+res.length+1)){r=7;f=true}res.push(r);ks.push(lastK);fs.push(f)}
+    if(r>=0){let f=false;if(isPity(S.tries+res.length+1)){r=COSMIC;f=true}res.push(r);ks.push(lastK);fs.push(f)}
   }
   skip=false;$('hud').hidden=true;setX(50,500);
   res.forEach(commit);save();render();
   const best=Math.max(...res),fd=(res.length*.5+.95).toFixed(1),forced=fs.indexOf(true)>=0;
-  const title=forced?'코스믹 확정!':res.includes(7)?'코스믹 등장!':'10연속 뽑기 결과';
+  const hasGold=res.some(i=>R[i].gold),hasCosmic=res.some(i=>R[i].cosmic);
+  const title=forced?'코스믹 확정!':hasGold?'황금블록 등장!':hasCosmic?'코스믹 등장!':'10연속 뽑기 결과';
   $('pop').innerHTML=`<h3>${title}</h3><div class="list" id="lst">${listHTML(res,ks,fs,false)}</div><p class="fi" style="--fd:${fd}s">최고 등급: ${R[best].n}${forced?'<em class="fx inl">확정</em>':''}</p><div class="two"><button id="all">한꺼번에 열기</button><button id="ok">확인</button></div>`;
   const bt=res.indexOf(best)*.5+.45;
-  openM(R[best],bt);revBus();res.forEach((i,k)=>sfxOpen(i,k*.5,.45));
+  openM(R[best],bt);revBus();res.forEach((i,k)=>R[i].gold?sfxGold(k*.5):sfxOpen(i,k*.5,.45));
   $('all').onclick=()=>{revBus();$('lst').innerHTML=listHTML(res,ks,fs,true);$('pop').querySelector('.fi').style.setProperty('--fd','.5s');sfxOpen(best,0,.05)};
   lock(false);
 }
 function showOne(i,f){
   const r=R[i],SK=.95;
-  $('pop').innerHTML=`${rev(i,96,0,SK,lastK)}<h3 class="fi" style="--fd:${SK+.55}s">${r.n} 블록</h3>${f?`<div class="fi" style="--fd:${SK+.6}s;margin:-2px 0 10px"><em class="fix">확정</em></div>`:''}<span class="tag fi" style="background:${r.c};--fd:${SK+.7}s">${r.n} · ${pct(r.w)}</span><p class="fi" style="--fd:${SK+.85}s">${f?'300뽑 확정! 300번째 뽑기라 코스믹이 무조건 나와요.':i===7?'0.1% 코스믹이에요. 우주급 행운!':r.g?'빛나는 등급이에요!':'캡슐 안에 들어 있던 블록이에요.'} (${S.cnt[i]}번째)</p><button id="ok">확인</button>`;
-  openM(r,SK);revBus();sfxOpen(i,0,SK);
+  const msg=f?'300뽑 확정! 300번째 뽑기라 코스믹이 무조건 나와요.':r.gold?'0.01%! 코스믹보다 더 희귀한 황금빛 대박이에요!':r.cosmic?'0.1% 코스믹이에요. 우주급 행운!':r.g?'빛나는 등급이에요!':'캡슐 안에 들어 있던 블록이에요.';
+  $('pop').innerHTML=`${rev(i,96,0,SK,lastK)}<h3 class="fi" style="--fd:${SK+.55}s">${r.n} 블록</h3>${f?`<div class="fi" style="--fd:${SK+.6}s;margin:-2px 0 10px"><em class="fix">확정</em></div>`:''}<span class="tag fi" style="background:${r.c};--fd:${SK+.7}s">${r.n} · ${pct(r.w)}</span><p class="fi" style="--fd:${SK+.85}s">${msg} (${S.cnt[i]}번째)</p><button id="ok">확인</button>`;
+  openM(r,SK);revBus();if(r.gold)sfxGold(0);else sfxOpen(i,0,SK);
 }
 function openM(r,bt){
-  const m=$('modal'),pop=$('pop');
+  const m=$('modal'),pop=$('pop'),gold=!!r.gold;
   pop.style.boxShadow='none';
-  if(r.g)setTimeout(()=>{if(m.classList.contains('show'))pop.style.boxShadow=`0 0 50px ${r.c}`},bt*1000);
+  m.classList.toggle('gold',gold);
+  m.classList.remove('goldflash');
+  if(gold){
+    void m.offsetWidth;m.classList.add('goldflash');
+    setTimeout(()=>{if(m.classList.contains('show'))pop.style.boxShadow='0 0 55px 10px #ffd23f,0 0 130px 45px rgba(255,170,0,.75)'},bt*1000);
+  }else if(r.g)setTimeout(()=>{if(m.classList.contains('show'))pop.style.boxShadow=`0 0 50px ${r.c}`},bt*1000);
   m.classList.remove('flash');void m.offsetWidth;
   if(r.g){m.style.setProperty('--mc',r.c);m.style.setProperty('--mb',bt+'s');m.classList.add('flash')}
   m.classList.add('show');$('ok').onclick=closeM;$('ok').focus();
@@ -338,9 +376,10 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 function render(){
   $('tries').textContent=S.tries;
   $('have').textContent=S.cnt.filter(n=>n>0).length;
+  $('tot').textContent=R.length;
   $('pity').innerHTML='다음 확정까지 '+pityFor();
   $('grid').innerHTML=R.map((r,i)=>{
-    const got=S.cnt[i]>0,hide=i===7&&!got;
+    const got=S.cnt[i]>0,hide=r.cosmic&&!got;
     return `<div class="cell ${got?'':'off'}">${hide?'<div class="blk q">?</div>':`<div class="blk r${i}"></div>`}<b>${r.n}</b><span class="num">×${S.cnt[i]}</span></div>`;
   }).join('');
 }
